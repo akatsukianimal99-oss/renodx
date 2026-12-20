@@ -2,18 +2,6 @@ name: Visual Studio x64
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths-ignore:
-      - "**/*.md"
-      - "docs/**"
-      - ".github/workflows/**"
-  pull_request:
-    branches: [main]
-    paths-ignore:
-      - "**/*.md"
-      - "docs/**"
-      - ".github/workflows/**"
 
 jobs:
   build:
@@ -36,5 +24,11 @@ jobs:
       - name: Configure CMake (x64)
         run: cmake --preset vs-x64
 
-      - name: Build (x64)
-        run: cmake --build --preset vs-x64-release --verbose
+      - name: Build GTA V Enhanced only
+        run: cmake --build --preset vs-x64-release --target gtav-enhanced
+
+      - name: Upload addon
+        uses: actions/upload-artifact@v4
+        with:
+          name: renodx-gtav-enhanced
+          path: build.vs/**/renodx-gtav-enhanced.addon64
